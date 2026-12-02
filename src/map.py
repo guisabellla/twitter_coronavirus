@@ -35,33 +35,23 @@ with zipfile.ZipFile(args.filename) as z:
                 lang = data['lang']
                 counter = lang_counter[lang]
                 counter['_all'] += 1
-
                 place = data.get('place')
-
                 if place is not None:
                     country = place.get('country_code')
                 else:
                     country = None
-
                 if not country:
                     country = 'unknown'
-
                 counter_country = country_counter[country]
                 counter_country['_all'] += 1
-
-                # search hashtags
                 for hashtag in hashtags:
                     if hashtag in text:
                         counter[hashtag] += 1
                         counter_country[hashtag] += 1
 
 
-# need two counters, one for languaes and one for countries
 print(f"lang_counter={lang_counter}")
-
-# reorganize the results
 output = defaultdict(lambda: Counter())
-
 output['_all'] = Counter()
 
 for hashtag in hashtags:
@@ -72,7 +62,6 @@ for lang in lang_counter:
         output[hashtag][lang] = lang_counter[lang][hashtag]
 
 output_country = defaultdict(lambda: Counter())
-
 output_country['_all'] = Counter()
 
 for hashtag in hashtags:
@@ -82,9 +71,7 @@ for country in country_counter:
     for hashtag in country_counter[country]:
         output_country[hashtag][country] = country_counter[country][hashtag]
 
-# save results
 os.makedirs(args.output_dir, exist_ok=True)
-
 filename = os.path.basename(args.filename)
 filename = os.path.splitext(filename)[0]
 
